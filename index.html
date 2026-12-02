@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelvim Guidini — Senior Full Stack Engineer</title>
+<meta name="description" content="Kelvim Guidini — Senior Full Stack Engineer (13+ years) | C# .NET, Angular, React, PHP/Laravel | PT, ES, EN">
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --text: #1e293b;
+    --text-strong: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --accent-soft: #eff6ff;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #0f172a;
+    --surface-soft: #1e293b;
+    --text: #cbd5e1;
+    --text-strong: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-subtle: #94a3b8;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --border: #1e293b;
+    --border-strong: #334155;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 20px 16px 48px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Top Floating Controls */
+  .topbar {
+    max-width: 900px;
+    margin: 0 auto 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .lang-switcher {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-btn:hover {
+    color: var(--text-strong);
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+  }
+  [data-theme="dark"] .lang-btn.active {
+    color: #0f172a;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-strong);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none !important;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #ffffff;
+  }
+  [data-theme="dark"] .btn-primary {
+    color: #0f172a;
+  }
+  [data-theme="dark"] .btn-primary:hover {
+    color: #0f172a;
+  }
+
+  /* Main Sheet */
+  .sheet {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 40px;
+    box-shadow: var(--shadow);
+  }
+  .header {
+    border-bottom: 2.5px solid var(--text-strong);
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--text-strong);
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+  .subtitle {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+  .contact-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .copy-chip {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 4px;
+  }
+  .copy-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Highlight Cards */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .highlight-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 8px;
+    padding: 11px 13px;
+  }
+  .highlight-value {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-strong);
+    line-height: 1.2;
+  }
+  .highlight-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+
+  /* Sections */
+  h2 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--text-strong);
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    border-bottom: 1.5px solid var(--border-strong);
+    padding-bottom: 5px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+  .summary {
+    color: var(--text);
+    font-size: 0.96rem;
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+    font-size: 0.92rem;
+  }
+  .skill-row strong {
+    color: var(--text-strong);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .tag {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  /* Experience */
+  .job {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .job:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .job-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text-strong);
+  }
+  .job-company {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .job-meta {
+    font-size: 0.85rem;
+    color: var(--text-subtle);
+    font-weight: 600;
+  }
+  .job-bullets {
+    margin-top: 6px;
+    padding-left: 18px;
+  }
+  .job-bullets li {
+    margin-bottom: 4px;
+    font-size: 0.93rem;
+  }
+  .job-stack {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+  .job-stack strong {
+    color: var(--text-strong);
+  }
+
+  /* Bottom Grid */
+  .two-col-bottom {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    margin-top: 8px;
+  }
+  .edu-item {
+    margin-bottom: 10px;
+  }
+  .edu-degree {
+    font-weight: 700;
+    color: var(--text-strong);
+    font-size: 0.95rem;
+  }
+  .edu-school {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+  .lang-list {
+    list-style: none;
+  }
+  .lang-list li {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed var(--border);
+    padding: 6px 0;
+    font-size: 0.93rem;
+  }
+  .lang-level {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  footer {
+    max-width: 900px;
+    margin: 18px auto 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-subtle);
+  }
+
+  @media (max-width: 720px) {
+    .sheet { padding: 22px 18px; border-radius: 12px; }
+    h1 { font-size: 1.7rem; }
+    .highlights { grid-template-columns: 1fr 1fr; }
+    .skills-grid, .two-col-bottom { grid-template-columns: 1fr; gap: 10px; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; color: #1e293b; }
+    .topbar, .copy-chip, footer { display: none !important; }
+    .sheet { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="lang-switcher" role="group" aria-label="Language">
+    <button class="lang-btn active" data-lang="pt" onclick="setLang('pt')">🇧🇷 PT</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es')">🇪🇸 ES</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">🇺🇸 EN</button>
+  </div>
+  <div class="actions">
+    <a id="pdfBtn" class="btn btn-primary" href="Kelvim_Guidini_CV_PT.pdf" target="_blank" download>📄 <span id="pdfLabel">Baixar PDF</span></a>
+    <button class="btn" onclick="window.print()">🖨️ <span id="printLabel">Imprimir</span></button>
+    <button class="btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+  </div>
+</div>
+
+<main class="sheet">
+  <header class="header">
+    <h1>Kelvim Guidini</h1>
+    <div class="subtitle" id="subtitle"></div>
+    <div class="contact-bar">
+      <span class="contact-item">📍 <span id="location"></span></span>
+      <span class="contact-item">
+        ✉️ <a href="mailto:kelvim.guidini@gmail.com">kelvim.guidini@gmail.com</a>
+        <button class="copy-chip" id="copyBtn" onclick="copyEmail()">Copiar</button>
+      </span>
+      <span class="contact-item">📱 <a href="https://wa.me/5561993130423" target="_blank" rel="noopener">+55 (61) 99313-0423</a></span>
+      <span class="contact-item">🔗 <a href="https://www.linkedin.com/in/kelvim-guidini" target="_blank" rel="noopener">linkedin.com/in/kelvim-guidini</a></span>
+    </div>
+  </header>
+
+  <section class="highlights" id="highlights"></section>
+
+  <section>
+    <h2 id="summaryTitle"></h2>
+    <p class="summary" id="summary"></p>
+  </section>
+
+  <section>
+    <h2 id="skillsTitle"></h2>
+    <div class="skills-grid" id="skillsGrid"></div>
+    <div class="tags">
+      <span class="tag">C# / .NET Core</span>
+      <span class="tag">Angular</span>
+      <span class="tag">React.js</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">PHP / Laravel</span>
+      <span class="tag">REST APIs</span>
+      <span class="tag">SQL Server / PostgreSQL / MySQL / Oracle</span>
+      <span class="tag">Docker &amp; Azure</span>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="expTitle"></h2>
+    <div id="jobsList"></div>
+  </section>
+
+  <section class="two-col-bottom">
+    <div>
+      <h2 id="eduTitle"></h2>
+      <div id="eduList"></div>
+    </div>
+    <div>
+      <h2 id="langTitle"></h2>
+      <ul class="lang-list" id="langList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer id="footerNote"></footer>
+
+<script>
+const DATA = {
+  pt: {
+    htmlLang: "pt-BR",
+    docTitle: "Kelvim Guidini — Engenheiro Full Stack Sênior",
+    pdfFile: "Kelvim_Guidini_CV_PT.pdf",
+    pdfLabel: "Baixar PDF (PT)",
+    printLabel: "Imprimir",
+    copyLabel: "Copiar",
+    copiedLabel: "Copiado!",
+    subtitle: "Engenheiro Full Stack Sênior | C# .NET • Angular • React • PHP/Laravel",
+    location: "Brasília, DF — Brasil (100% Remoto)",
+    highlights: [
+      { v: "13+ Anos", l: "Desenvolvimento Full Stack e arquitetura web" },
+      { v: "Alta Escala", l: "Sistemas com milhões de registros civis e turismo" },
+      { v: "Multi-Stack", l: "C#/.NET Core, Angular, React, PHP/Laravel & SQL" },
+      { v: "PT • ES • EN", l: "Português e Espanhol fluentes; Inglês intermediário" }
+    ],
+    summaryTitle: "Resumo Profissional",
+    summary: "Engenheiro Full Stack Sênior com mais de 13 anos de experiência na construção, otimização e modernização de sistemas críticos de alto volume nos setores público e privado — incluindo plataformas estaduais de identificação civil (gestão de bases com milhões de cidadãos) e sistemas de reservas para o setor de turismo (passagens aéreas e hotelaria). Especialista em <strong>C# / .NET Core, Angular, React e PHP / Laravel</strong>, com forte domínio de APIs RESTful, microsserviços, modelagem de bancos relacionais (SQL Server, PostgreSQL, MySQL, Oracle) e entrega ponta a ponta em equipes remotas ágeis.",
+    skillsTitle: "Competências Técnicas",
+    skills: [
+      { k: "Backend", v: "C#, .NET / .NET Core, ASP.NET Core / MVC, PHP, Laravel, Zend Framework, APIs RESTful, Microsserviços, Entity Framework, NHibernate" },
+      { k: "Frontend", v: "Angular, React.js, TypeScript, Vue.js, JavaScript (ES6+), HTML5, CSS3, Sass/LESS, Bootstrap" },
+      { k: "Bancos de Dados", v: "Microsoft SQL Server, PostgreSQL, MySQL, Oracle, PL/SQL, otimização de queries" },
+      { k: "Arquitetura & Práticas", v: "Clean Architecture, SOLID, DDD, TDD, Docker, Azure, Git, Scrum, Kanban, Jira" }
+    ],
+    expTitle: "Experiência Profissional",
+    jobs: [
+      {
+        title: "Desenvolvedor Full Stack Sênior", company: "EGS Tech Consult", meta: "Fev 2025 – Atual | Remoto (PJ)",
+        bullets: [
+          "Desenvolvimento e evolução de plataformas de alto volume para o setor de turismo, abrangendo fluxos críticos de busca, cotação e emissão de passagens aéreas e reservas de hotéis.",
+          "Construção e sustentação de APIs REST de alta disponibilidade em C# / .NET integradas a múltiplos fornecedores externos e motores de reserva.",
+          "Implementação de interfaces web responsivas em Angular/TypeScript, com foco em performance, estabilidade e redução de latência em picos de tráfego."
+        ],
+        stack: "C#, .NET Core, Angular, TypeScript, APIs REST, SQL."
+      },
+      {
+        title: "Desenvolvedor Full Stack", company: "Montreal Oficial", meta: "Dez 2023 – Atual | Remoto",
+        bullets: [
+          "Atuação em sistemas críticos de Identificação Civil para governos estaduais, gerenciando bases de dados com milhões de registros de cidadãos sob rigorosos padrões de segurança e auditoria.",
+          "Desenvolvimento de APIs REST em C# / .NET e módulos front-end em Angular para emissão de documentos oficiais em papel e policarbonato.",
+          "Integração e evolução de módulos estratégicos de alta criticidade: registros de óbito, antecedentes criminais, papiloscopia e biometria, otimizando consultas e processos em larga escala."
+        ],
+        stack: "C#, .NET Core, Angular, TypeScript, APIs REST, SQL Server / Oracle."
+      },
+      {
+        title: "Desenvolvedor Full Stack Sênior", company: "Projetos Independentes / Freelance", meta: "Mai 2015 – Dez 2023 | Remoto",
+        bullets: [
+          "Condução de todo o ciclo de vida de software (levantamento de requisitos, arquitetura, desenvolvimento, deploy e evolução) para clientes dos setores público e privado.",
+          "Modernização de sistemas legados e desenvolvimento de aplicações web e APIs escaláveis utilizando múltiplos ecossistemas conforme a necessidade de cada negócio."
+        ],
+        stack: "C#, .NET Core, ASP.NET, PHP, Laravel, React, Angular, Vue.js, SQL Server, MySQL."
+      },
+      {
+        title: "Desenvolvedor Full Stack .NET", company: "Wooba", meta: "Jan 2022 – Jul 2023 & Nov 2017 – Jul 2018 | Remoto",
+        bullets: [
+          "Evolução arquitetural e manutenção de plataformas de tecnologia para turismo, entregando melhorias funcionais e ganhos consistentes de performance em sistemas legados.",
+          "Criação e integração de APIs REST em C# / .NET Core e ASP.NET com modelagem e otimização de consultas em Microsoft SQL Server."
+        ],
+        stack: "C#, .NET Core, ASP.NET, API REST, SQL Server, JavaScript, HTML5, CSS3, Bootstrap."
+      },
+      {
+        title: "Full Stack Developer", company: "ExpenseOn", meta: "Jul 2021 – Dez 2021 | Remoto",
+        bullets: [
+          "Desenvolvimento de APIs REST em C# / .NET Core e interfaces modernas em React e Sass integradas a MySQL para plataforma SaaS de gestão de despesas corporativas."
+        ],
+        stack: "C#, .NET Core, React.js, Sass, MySQL."
+      },
+      {
+        title: "Desenvolvedor .NET", company: "EGL Engenharia Ltda.", meta: "Nov 2019 – Fev 2021 | Brasília, DF",
+        bullets: [
+          "Evolução, manutenção e correções de sistemas corporativos ligados a geoprocessamento com C#, ASP.NET MVC/WebForms, JavaScript e PostgreSQL."
+        ]
+      },
+      {
+        title: "Consultor de TI (PHP)", company: "OEI (Org. dos Estados Ibero-americanos)", meta: "Jul 2018 – Nov 2019 | Brasília, DF",
+        bullets: [
+          "Desenvolvimento, evolução e sustentação de sistemas institucionais legados em PHP, Zend Framework, MySQL, Oracle e JavaScript."
+        ]
+      },
+      {
+        title: "Analista de Sistemas (.NET/Angular) & Dev PHP", company: "Capgemini / Life Tecnologia", meta: "Mai 2015 – Nov 2017 | Brasília, DF",
+        bullets: [
+          "<strong>Capgemini (2016–2017):</strong> Criação de novos sistemas e evolução de plataformas corporativas em C#, .NET Core, Angular e SQL Server.",
+          "<strong>Life Tecnologia (2015–2016):</strong> Evolução e manutenção de sistema livre de gestão pública em PHP, Zend Framework e MySQL."
+        ]
+      }
+    ],
+    eduTitle: "Formação Acadêmica",
+    edu: [
+      { d: "Pós-graduação Lato Sensu em Engenharia de Software", s: "Estácio • 2016 – 2020" },
+      { d: "Bacharelado em Sistemas de Informação", s: "Anhanguera Educacional • 2009 – 2013" }
+    ],
+    langTitle: "Idiomas",
+    langs: [
+      { n: "Português", l: "Nativo" },
+      { n: "Espanhol", l: "Fluente" },
+      { n: "Inglês", l: "Intermediário" }
+    ],
+    footer: "Dica: você pode compartilhar este currículo diretamente em outro idioma usando ?lang=pt, ?lang=es ou ?lang=en"
+  },
+
+  es: {
+    htmlLang: "es",
+    docTitle: "Kelvim Guidini — Ingeniero Full Stack Senior",
+    pdfFile: "Kelvim_Guidini_CV_ES.pdf",
+    pdfLabel: "Descargar PDF (ES)",
+    printLabel: "Imprimir",
+    copyLabel: "Copiar",
+    copiedLabel: "¡Copiado!",
+    subtitle: "Ingeniero Full Stack Senior | C# .NET • Angular • React • PHP/Laravel",
+    location: "Brasilia, Brasil (100% Remoto / B2B Internacional)",
+    highlights: [
+      { v: "13+ Años", l: "Desarrollo Full Stack y arquitectura web" },
+      { v: "Alta Escala", l: "Plataformas con millones de registros y turismo" },
+      { v: "Multi-Stack", l: "C#/.NET Core, Angular, React, PHP/Laravel & SQL" },
+      { v: "ES • PT • EN", l: "Español y Portugués fluidos; Inglés intermedio" }
+    ],
+    summaryTitle: "Perfil Profesional",
+    summary: "Ingeniero Full Stack Senior con más de 13 años de experiencia diseñando, optimizando y modernizando sistemas críticos de alto volumen en los sectores público y privado — incluyendo plataformas gubernamentales de identificación civil (gestión de bases de datos con millones de ciudadanos) y soluciones de gran escala para el sector turístico (reservas de vuelos y hoteles). Especializado en <strong>C# / .NET Core, Angular, React y PHP / Laravel</strong>, con sólida experiencia en APIs RESTful, microservicios, bases de datos SQL (SQL Server, PostgreSQL, MySQL, Oracle) y trabajo remoto ágil con equipos multidisciplinarios.",
+    skillsTitle: "Habilidades Técnicas",
+    skills: [
+      { k: "Backend", v: "C#, .NET / .NET Core, ASP.NET Core / MVC, PHP, Laravel, Zend Framework, APIs RESTful, Microservicios, Entity Framework, NHibernate" },
+      { k: "Frontend", v: "Angular, React.js, TypeScript, Vue.js, JavaScript (ES6+), HTML5, CSS3, Sass/LESS, Bootstrap" },
+      { k: "Bases de Datos", v: "Microsoft SQL Server, PostgreSQL, MySQL, Oracle, PL/SQL, optimización de consultas" },
+      { k: "Arquitectura & Prácticas", v: "Clean Architecture, SOLID, DDD, TDD, Docker, Azure, Git, Scrum, Kanban, Jira" }
+    ],
+    expTitle: "Experiencia Profesional",
+    jobs: [
+      {
+        title: "Desarrollador Full Stack Senior", company: "EGS Tech Consult", meta: "Feb 2025 – Actualidad | Remoto (B2B)",
+        bullets: [
+          "Desarrollo y evolución de plataformas de alto volumen para el sector turístico, cubriendo flujos críticos de búsqueda, cotización y emisión de vuelos y reservas hoteleras.",
+          "Diseño y mantenimiento de APIs REST de alta disponibilidad en C# / .NET integradas con múltiples proveedores externos y motores de reservas.",
+          "Construcción de interfaces web responsivas en Angular y TypeScript, optimizando rendimiento y estabilidad ante picos diarios de tráfico."
+        ],
+        stack: "C#, .NET Core, Angular, TypeScript, APIs REST, SQL."
+      },
+      {
+        title: "Desarrollador Full Stack", company: "Montreal Oficial", meta: "Dic 2023 – Actualidad | Remoto",
+        bullets: [
+          "Desarrollo en sistemas críticos de Identificación Civil para gobiernos estatales, gestionando bases de datos de millones de ciudadanos bajo estrictos estándares de seguridad y auditoría.",
+          "Implementación de APIs REST en C# / .NET y aplicaciones web en Angular para la emisión de documentos oficiales en papel y policarbonato.",
+          "Integración y mantenimiento de módulos de alta criticidad: registros de defunción, antecedentes penales, papiloscopía y biometría, optimizando consultas de gran volumen."
+        ],
+        stack: "C#, .NET Core, Angular, TypeScript, APIs REST, SQL Server / Oracle."
+      },
+      {
+        title: "Desarrollador Full Stack Senior", company: "Proyectos Independientes / Freelance", meta: "May 2015 – Dic 2023 | Remoto",
+        bullets: [
+          "Ejecución del ciclo completo de vida del software (análisis, arquitectura, desarrollo, despliegue y evolución) para clientes del sector público y privado.",
+          "Modernización de sistemas legados y desarrollo de aplicaciones web escalables e integraciones API en múltiples ecosistemas tecnológicos."
+        ],
+        stack: "C#, .NET Core, ASP.NET, PHP, Laravel, React, Angular, Vue.js, SQL Server, MySQL."
+      },
+      {
+        title: "Desarrollador Full Stack .NET", company: "Wooba", meta: "Ene 2022 – Jul 2023 & Nov 2017 – Jul 2018 | Remoto",
+        bullets: [
+          "Evolución y mantenimiento de plataformas tecnológicas para el sector de viajes, logrando mejoras funcionales y de rendimiento en sistemas legados.",
+          "Creación de APIs REST en C# / .NET Core y ASP.NET con modelado y optimización de consultas en Microsoft SQL Server."
+        ],
+        stack: "C#, .NET Core, ASP.NET, API REST, SQL Server, JavaScript, HTML5, CSS3, Bootstrap."
+      },
+      {
+        title: "Full Stack Developer", company: "ExpenseOn", meta: "Jul 2021 – Dic 2021 | Remoto",
+        bullets: [
+          "Desarrollo de APIs REST en C# / .NET Core y aplicaciones front-end modernas en React y Sass integradas con MySQL para plataforma SaaS de gestión de gastos corporativos."
+        ],
+        stack: "C#, .NET Core, React.js, Sass, MySQL."
+      },
+      {
+        title: "Desarrollador .NET", company: "EGL Engenharia Ltda.", meta: "Nov 2019 – Feb 2021 | Brasilia, Brasil",
+        bullets: [
+          "Mantenimiento, corrección y evolución de sistemas corporativos de geoprocesamiento utilizando C#, ASP.NET MVC/WebForms, JavaScript y PostgreSQL."
+        ]
+      },
+      {
+        title: "Consultor de TI (PHP)", company: "OEI (Org. de Estados Iberoamericanos)", meta: "Jul 2018 – Nov 2019 | Brasilia, Brasil",
+        bullets: [
+          "Desarrollo, evolución y soporte de sistemas institucionales en PHP, Zend Framework, MySQL, Oracle y JavaScript."
+        ]
+      },
+      {
+        title: "Analista de Sistemas (.NET/Angular) & Dev PHP", company: "Capgemini / Life Tecnologia", meta: "May 2015 – Nov 2017 | Brasilia, Brasil",
+        bullets: [
+          "<strong>Capgemini (2016–2017):</strong> Creación de nuevos sistemas y evolución de plataformas empresariales en C#, .NET Core, Angular y SQL Server.",
+          "<strong>Life Tecnologia (2015–2016):</strong> Desarrollo y mantenimiento de software libre para gestión pública en PHP, Zend Framework y MySQL."
+        ]
+      }
+    ],
+    eduTitle: "Formación Académica",
+    edu: [
+      { d: "Posgrado en Ingeniería de Software", s: "Estácio • 2016 – 2020" },
+      { d: "Grado en Sistemas de Información", s: "Anhanguera Educacional • 2009 – 2013" }
+    ],
+    langTitle: "Idiomas",
+    langs: [
+      { n: "Portugués", l: "Nativo" },
+      { n: "Español", l: "Fluido" },
+      { n: "Inglés", l: "Intermedio" }
+    ],
+    footer: "Consejo: puedes compartir este CV directamente en otro idioma usando ?lang=es, ?lang=pt o ?lang=en"
+  },
+
+  en: {
+    htmlLang: "en",
+    docTitle: "Kelvim Guidini — Senior Full Stack Engineer",
+    pdfFile: "Kelvim_Guidini_CV_EN.pdf",
+    pdfLabel: "Download PDF (EN)",
+    printLabel: "Print",
+    copyLabel: "Copy",
+    copiedLabel: "Copied!",
+    subtitle: "Senior Full Stack Engineer | C# .NET • Angular • React • PHP/Laravel",
+    location: "Brasília, Brazil (100% Remote / International B2B)",
+    highlights: [
+      { v: "13+ Years", l: "Full-stack engineering & web architecture" },
+      { v: "High-Scale", l: "Millions of citizen records & travel booking APIs" },
+      { v: "Multi-Stack", l: "C#/.NET Core, Angular, React, PHP/Laravel & SQL" },
+      { v: "PT • ES • EN", l: "Native PT, Fluent ES, Intermediate EN" }
+    ],
+    summaryTitle: "Professional Summary",
+    summary: "Senior Full Stack Engineer with 13+ years of experience building, optimizing, and modernizing mission-critical, high-volume systems across public and private sectors — including state-level civil identification platforms managing millions of citizen records and large-scale travel booking platforms (flights & hotels). Specialized in <strong>C# / .NET Core, Angular, React, and PHP / Laravel</strong>, with deep expertise in RESTful APIs, microservices, relational databases (SQL Server, PostgreSQL, MySQL, Oracle), and end-to-end delivery in agile remote teams.",
+    skillsTitle: "Technical Skills",
+    skills: [
+      { k: "Backend", v: "C#, .NET / .NET Core, ASP.NET Core / MVC, PHP, Laravel, Zend Framework, RESTful APIs, Microservices, Entity Framework, NHibernate" },
+      { k: "Frontend", v: "Angular, React.js, TypeScript, Vue.js, JavaScript (ES6+), HTML5, CSS3, Sass/LESS, Bootstrap" },
+      { k: "Databases", v: "Microsoft SQL Server, PostgreSQL, MySQL, Oracle, PL/SQL, query performance tuning" },
+      { k: "Architecture & Practices", v: "Clean Architecture, SOLID, DDD, TDD, Docker, Microsoft Azure, Git, Scrum, Kanban, Jira" }
+    ],
+    expTitle: "Professional Experience",
+    jobs: [
+      {
+        title: "Senior Full Stack Developer", company: "EGS Tech Consult", meta: "Feb 2025 – Present | Remote (Contract)",
+        bullets: [
+          "Engineering high-volume travel platforms covering critical flight and hotel search, quoting, and booking workflows.",
+          "Designing and maintaining high-availability C# / .NET REST APIs integrated with multiple external travel suppliers and reservation engines.",
+          "Building responsive Angular / TypeScript web applications focused on low latency, reliability, and smooth performance under high daily transaction volumes."
+        ],
+        stack: "C#, .NET Core, Angular, TypeScript, REST APIs, SQL."
+      },
+      {
+        title: "Full Stack Developer", company: "Montreal Oficial", meta: "Dec 2023 – Present | Remote",
+        bullets: [
+          "Building mission-critical state government Civil Identification systems managing databases of millions of citizens under strict security, audit, and availability requirements.",
+          "Developing C# / .NET REST APIs and Angular web modules for official identity document issuance (paper and polycarbonate).",
+          "Integrating and maintaining high-criticality modules (vital/death records, criminal background, fingerprint/papiloscopia, and biometrics) while tuning high-volume database queries."
+        ],
+        stack: "C#, .NET Core, Angular, TypeScript, REST APIs, SQL Server / Oracle."
+      },
+      {
+        title: "Senior Full Stack Developer", company: "Independent Consulting / Freelance", meta: "May 2015 – Dec 2023 | Remote",
+        bullets: [
+          "Delivered end-to-end software solutions (requirements analysis, architecture, development, deployment, and ongoing evolution) for public and private sector clients.",
+          "Led legacy system modernizations and built scalable web applications and API integrations across .NET, PHP/Laravel, React, Angular, and Vue.js stacks."
+        ],
+        stack: "C#, .NET Core, ASP.NET, PHP, Laravel, React, Angular, Vue.js, SQL Server, MySQL."
+      },
+      {
+        title: "Full Stack .NET Developer", company: "Wooba", meta: "Jan 2022 – Jul 2023 & Nov 2017 – Jul 2018 | Remote",
+        bullets: [
+          "Modernized and maintained travel-tech legacy platforms, delivering functional enhancements and measurable performance improvements.",
+          "Designed and built C# / .NET Core and ASP.NET REST APIs backed by Microsoft SQL Server with query and schema optimizations."
+        ],
+        stack: "C#, .NET Core, ASP.NET, REST API, SQL Server, JavaScript, HTML5, CSS3, Bootstrap."
+      },
+      {
+        title: "Full Stack Developer", company: "ExpenseOn", meta: "Jul 2021 – Dec 2021 | Remote",
+        bullets: [
+          "Developed C# / .NET Core REST APIs and modern React / Sass front-end interfaces backed by MySQL for a SaaS corporate expense management platform."
+        ],
+        stack: "C#, .NET Core, React.js, Sass, MySQL."
+      },
+      {
+        title: ".NET Developer", company: "EGL Engenharia Ltda.", meta: "Nov 2019 – Feb 2021 | Brasília, Brazil",
+        bullets: [
+          "Maintained, refactored, and evolved enterprise geoprocessing systems built with C#, ASP.NET MVC/WebForms, JavaScript, and PostgreSQL."
+        ]
+      },
+      {
+        title: "IT Consultant (PHP)", company: "OEI (Org. of Ibero-American States)", meta: "Jul 2018 – Nov 2019 | Brasília, Brazil",
+        bullets: [
+          "Developed, evolved, and maintained institutional web platforms using PHP, Zend Framework, MySQL, Oracle, and JavaScript."
+        ]
+      },
+      {
+        title: "Systems Analyst (.NET/Angular) & PHP Dev", company: "Capgemini / Life Tecnologia", meta: "May 2015 – Nov 2017 | Brasília, Brazil",
+        bullets: [
+          "<strong>Capgemini (2016–2017):</strong> Built greenfield applications and evolved enterprise platforms using C#, .NET Core, Angular, and SQL Server.",
+          "<strong>Life Tecnologia (2015–2016):</strong> Developed and maintained open-source public administration systems in PHP, Zend Framework, and MySQL."
+        ]
+      }
+    ],
+    eduTitle: "Education",
+    edu: [
+      { d: "Postgraduate Degree in Software Engineering", s: "Estácio • 2016 – 2020" },
+      { d: "Bachelor's Degree in Information Systems", s: "Anhanguera Educacional • 2009 – 2013" }
+    ],
+    langTitle: "Languages",
+    langs: [
+      { n: "Portuguese", l: "Native" },
+      { n: "Spanish", l: "Fluent" },
+      { n: "English", l: "Intermediate" }
+    ],
+    footer: "Tip: share this resume directly in any language using ?lang=en, ?lang=es or ?lang=pt"
+  }
+};
+
+let currentLang = "pt";
+
+function setLang(lang) {
+  if (!DATA[lang]) lang = "pt";
+  currentLang = lang;
+  const d = DATA[lang];
+
+  document.documentElement.lang = d.htmlLang;
+  document.title = d.docTitle;
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  document.getElementById("pdfBtn").href = d.pdfFile;
+  document.getElementById("pdfLabel").textContent = d.pdfLabel;
+  document.getElementById("printLabel").textContent = d.printLabel;
+  document.getElementById("copyBtn").textContent = d.copyLabel;
+  document.getElementById("subtitle").textContent = d.subtitle;
+  document.getElementById("location").textContent = d.location;
+
+  document.getElementById("highlights").innerHTML = d.highlights.map(h => `
+    <div class="highlight-card">
+      <div class="highlight-value">${h.v}</div>
+      <div class="highlight-label">${h.l}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("summaryTitle").textContent = d.summaryTitle;
+  document.getElementById("summary").innerHTML = d.summary;
+
+  document.getElementById("skillsTitle").textContent = d.skillsTitle;
+  document.getElementById("skillsGrid").innerHTML = d.skills.map(s => `
+    <div class="skill-row"><strong>${s.k}:</strong> ${s.v}</div>
+  `).join("");
+
+  document.getElementById("expTitle").textContent = d.expTitle;
+  document.getElementById("jobsList").innerHTML = d.jobs.map(j => `
+    <article class="job">
+      <div class="job-header">
+        <div class="job-title">${j.title} — <span class="job-company">${j.company}</span></div>
+        <div class="job-meta">${j.meta}</div>
+      </div>
+      <ul class="job-bullets">
+        ${j.bullets.map(b => `<li>${b}</li>`).join("")}
+      </ul>
+      ${j.stack ? `<div class="job-stack"><strong>Stack:</strong> ${j.stack}</div>` : ""}
+    </article>
+  `).join("");
+
+  document.getElementById("eduTitle").textContent = d.eduTitle;
+  document.getElementById("eduList").innerHTML = d.edu.map(e => `
+    <div class="edu-item">
+      <div class="edu-degree">${e.d}</div>
+      <div class="edu-school">${e.s}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("langTitle").textContent = d.langTitle;
+  document.getElementById("langList").innerHTML = d.langs.map(l => `
+    <li><span>${l.n}</span><span class="lang-level">${l.l}</span></li>
+  `).join("");
+
+  document.getElementById("footerNote").textContent = d.footer;
+
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", lang);
+    window.history.replaceState({}, "", url);
+  } catch (e) {}
+}
+
+function copyEmail() {
+  navigator.clipboard.writeText("kelvim.guidini@gmail.com").then(() => {
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = DATA[currentLang].copiedLabel;
+    setTimeout(() => { btn.textContent = DATA[currentLang].copyLabel; }, 1800);
+  });
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+  document.getElementById("themeBtn").textContent = isDark ? "🌙" : "☀️";
+  try { localStorage.setItem("cv-theme", isDark ? "light" : "dark"); } catch (e) {}
+}
+
+(function init() {
+  try {
+    if (localStorage.getItem("cv-theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      document.getElementById("themeBtn").textContent = "☀️";
+    }
+  } catch (e) {}
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = (params.get("lang") || "").toLowerCase();
+  if (DATA[urlLang]) {
+    setLang(urlLang);
+  } else {
+    const nav = (navigator.language || "pt").toLowerCase();
+    if (nav.startsWith("es")) setLang("es");
+    else if (nav.startsWith("en")) setLang("en");
+    else setLang("pt");
+  }
+})();
+</script>
+</body>
+</html>
